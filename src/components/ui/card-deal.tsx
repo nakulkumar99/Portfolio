@@ -434,7 +434,11 @@ export function CardDeal({
               <div
                 data-flat
                 className="absolute inset-0 overflow-hidden"
-                style={{ borderRadius: "var(--radius)", visibility: "hidden" }}
+                style={{
+                  borderRadius: "var(--radius)",
+                  visibility: "hidden",
+                  boxShadow: "var(--card-shadow, none)",
+                }}
               >
                 <Face card={card} />
               </div>

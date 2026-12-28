@@ -23,14 +23,14 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "College Website",
+    title: "Real-Time Chat Application",
     description:
-      "Welcome to the College Website project! This is a multipage website designed to help users understand more about the college, explore the campus life, courses, and more.",
+      "Engineered a real-time messaging web app with secure sign-in using Supabase Auth.",
     image:
-      "https://uicookies.com/wp-content/uploads/2018/08/education-free-college-website-templates.jpg",
-    tags: ["HTML", "CSS"],
-    github: "https://github.com/nakulkumar99/College-Website",
-    demo: "https://nakulkumar99.github.io/College-Website/",
+      "https://plus.unsplash.com/premium_photo-1684761949804-fd8eb9a5b6cc?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    tags: ["React.js", "gsap", "Supabase Auth"],
+    github: "https://github.com/nakulkumar99/Group-chatapp",
+    demo: "https://nakul-chat.vercel.app/",
     art: "aurora",
     sheetArt: "glacier",
     seed: 3,
@@ -67,6 +67,30 @@ const projects: Project[] = [
     tone: "dark",
     placement: "top-right",
   },
+
+  {
+    title: "URL shortener, and profile dashboard.",
+    description:
+      "Modern full-stack web app with OAuth authentication, URL shortening, and dynamic profile dashboard.",
+    image:
+      "https://raw.githubusercontent.com/nakulkumar99/Express_FullStack_App/refs/heads/main/screenshots/shortner.png",
+    tags: [
+      "Express.js",
+      "MySQL",
+      "Drizzle ORM",
+      "Arctic",
+      "(OAuth)",
+      "Argon2",
+      "JWT",
+    ],
+    github: "https://github.com/nakulkumar99/Express_FullStack_App",
+    demo: "https://express-fullstack-app.onrender.com/login",
+    art: "aurora",
+    sheetArt: "glacier",
+    seed: 3,
+    tone: "light",
+    placement: "bottom-left",
+  },
   {
     title: "Restaurant_App",
     description:
@@ -85,7 +109,12 @@ const projects: Project[] = [
 ];
 
 const projectFiles = (project: Project): FolderFile[] => [
-  { name: "Live Demo", meta: "Open site ↗", href: project.demo, art: project.sheetArt },
+  {
+    name: "Live Demo",
+    meta: "Open site ↗",
+    href: project.demo,
+    art: project.sheetArt,
+  },
   { name: "Source Code", meta: "GitHub ↗", href: project.github },
   { name: project.tags.join(" · "), meta: "Stack" },
 ];
@@ -105,8 +134,8 @@ const PROJECTS_INTRO = (
       </span>
     </h2>
     <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/55 lg:text-base">
-      A collection of real-world builds shaped through clean interfaces, thoughtful motion, and
-      dependable engineering.
+      A collection of real-world builds shaped through clean interfaces,
+      thoughtful motion, and dependable engineering.
     </p>
     <div className="mt-5 flex flex-col items-center gap-2.5 lg:mt-7">
       <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
@@ -116,7 +145,10 @@ const PROJECTS_INTRO = (
         aria-hidden="true"
         className="grid h-9 w-9 place-items-center rounded-full border border-purple-300/25 bg-white/[0.06] text-purple-200 shadow-[0_0_28px_rgba(168,85,247,0.22)] backdrop-blur-md lg:h-10 lg:w-10"
       >
-        <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" strokeWidth={1.75} />
+        <ArrowDown
+          className="h-4 w-4 motion-safe:animate-bounce"
+          strokeWidth={1.75}
+        />
       </span>
     </div>
   </>
@@ -207,11 +239,7 @@ function useFolderLayout() {
 }
 
 const Projects = () => {
-  const {
-    width: folderWidth,
-    overallWidth,
-    columns,
-  } = useFolderLayout();
+  const { width: folderWidth, overallWidth, columns } = useFolderLayout();
 
   return (
     <div id="projects">

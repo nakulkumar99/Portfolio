@@ -1,7 +1,7 @@
 "use client";
 
 import { CardDeal, type DealCard } from "./ui/card-deal";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 // Text shown in the centered hero line (small, responsive)
 const ABOUT_LABEL = "Overview.";
@@ -30,6 +30,28 @@ const sans = {
   className: "rh-host-grotesk",
   style: { fontFamily: "'Host Grotesk', sans-serif" },
 };
+
+// Plain (un-tinted) card face: dark frosted glass matching the site's panels.
+// The light-filled overlay still overrides --deal-bg with the purple tint.
+const GLASS_FACE_STYLE: CSSProperties = {
+  background:
+    "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(210,195,255,0.05) 22%, transparent 30%), var(--deal-bg, linear-gradient(155deg, rgba(85,72,115,0.72) 0%, rgba(42,35,60,0.82) 52%, rgba(62,48,85,0.78) 100%))",
+
+  border: "1px solid rgba(255,255,255,0.14)",
+  backdropFilter: "blur(28px) saturate(140%)",
+  WebkitBackdropFilter: "blur(28px) saturate(140%)",
+  boxShadow:
+    "inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.06), inset 0 0 44px rgba(255,255,255,0.04)",
+};
+
+// Smoked obsidian glass shell: crisp white rim, deep drop shadow, restrained violet bloom.
+const CARD_GLASS_SHADOW =
+  "0 0 0 1px rgba(255,255,255,0.10), 0 18px 50px rgba(0,0,0,0.55), 0 0 60px rgba(91,33,182,0.24)";
+
+const ABOUT_STYLE = {
+  ...sans.style,
+  "--card-shadow": CARD_GLASS_SHADOW,
+} as CSSProperties;
 
 /** A gentle entrance: rises and fades in, a beat after `delay` seconds. */
 function Rise({
@@ -78,12 +100,15 @@ const CARDS: DealCard[] = ITEMS.map((c) => ({
   content: (
     // The card is the container and the padding sits inside, so cqw measures the whole card.
     // Coloured through the --deal-* variables, so the copy filled with the light gets white type on purple.
-    <div className="h-full w-full bg-[var(--deal-bg,#fff)] text-[var(--deal-ink,#0a0a0b)] [container-type:size]">
+    <div
+      className="h-full w-full text-[var(--deal-ink,#f5f3ff)] [container-type:size]"
+      style={GLASS_FACE_STYLE}
+    >
       <div className="flex h-full flex-col justify-between p-[6cqw]">
         <span className="text-[8cqw] leading-none font-medium tracking-[-0.03em]">
           {c.title}
         </span>
-        <span className="max-w-[62%] text-[3.8cqw] leading-[1.3] text-[var(--deal-mute,#0a0a0b)]">
+        <span className="max-w-[62%] text-[3.8cqw] leading-[1.3] text-[var(--deal-mute,rgba(255,255,255,0.72))]">
           {c.line}
         </span>
       </div>
@@ -93,7 +118,7 @@ const CARDS: DealCard[] = ITEMS.map((c) => ({
 
 const About = () => {
   return (
-    <div id="about" className={sans.className} style={sans.style}>
+    <div id="about" className={sans.className} style={ABOUT_STYLE}>
       <CardDeal
         cards={CARDS}
         tint={settings.tint}
