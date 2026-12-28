@@ -50,7 +50,7 @@ const Contact = () => {
   };
   
   return (
-    <section id="contact" className="py-20 bg-[#0a0a0a]">
+    <section id="contact" className="relative py-20">
       <div className="container mx-auto px-6">
         <motion.div
           ref={ref}

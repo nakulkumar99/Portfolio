@@ -2,6 +2,15 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Code2 } from 'lucide-react';
 
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Resume', href: '#resume' },
+  { label: 'Contact', href: '#contact' },
+];
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +57,8 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-black/80 backdrop-blur-lg py-2' : 'bg-transparent py-4'
+        scrolled ?' backdrop-blur-lg py-2' : 'bg-transparent py-4'
+        // scrolled ? 'bg-black/80 backdrop-blur-lg py-2' : 'bg-transparent py-4'
       }`}
     >
       <div className="container mx-auto px-6">
@@ -59,12 +69,16 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-8">
-            <a href="#home" className="text-gray-300 hover:text-white transition-colors">Home</a>
-            <a href="#about" className="text-gray-300 hover:text-white transition-colors">About</a>
-            <a href="#projects" className="text-gray-300 hover:text-white transition-colors">Projects</a>
-            <a href="#skills" className="text-gray-300 hover:text-white transition-colors">Skills</a>
-            <a href="#contact" className="text-gray-300 hover:text-white transition-colors">Contact</a>
+          <div className="hidden items-center gap-4 md:flex lg:gap-8">
+            {NAV_LINKS.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                className="text-sm font-semibold text-gray-300 transition-colors hover:text-white lg:text-lg"
+              >
+                {label}
+              </a>
+            ))}
           </div>
 
           {/* Hamburger Button */}
@@ -105,15 +119,15 @@ const Navbar = () => {
               className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-lg"
             >
               <div className="flex flex-col space-y-4 px-6 py-8">
-                {['Home', 'About', 'Projects', 'Skills', 'Contact'].map((item) => (
+                {NAV_LINKS.map(({ label, href }) => (
                   <motion.a
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
+                    key={href}
+                    href={href}
                     variants={linkVariants}
                     className="text-gray-300 hover:text-white transition-colors text-lg"
                     onClick={() => setIsOpen(false)}
                   >
-                    {item}
+                    {label}
                   </motion.a>
                 ))}
               </div>

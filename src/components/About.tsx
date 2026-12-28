@@ -1,85 +1,165 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+"use client";
 
-const roles = [
+import { CardDeal, type DealCard } from "./ui/card-deal";
+import type { ReactNode } from "react";
+
+// Text shown in the centered hero line (small, responsive)
+const ABOUT_LABEL = "Overview.";
+const ABOUT_TEXT =
+  "I'm a skilled Full Stack Web Developer with a strong foundation in HTML, CSS and JavaScript, Mern Stack, responsive, modern, and performance-focused websites and specialized expertise in frameworks like React and Express.js. With a passion for solving complex problems, I deliver efficient, scalable, and user-friendly solutions tailored to your needs.";
+
+const settings = {
+  tint: "#5b21b6",
+  tintInk: "#ffffff",
+  curl: 100,
+};
+
+/* The demo's Google Fonts. In a Next.js app, use next/font/google instead. */
+if (
+  typeof document !== "undefined" &&
+  !document.getElementById("card-deal-fonts")
+) {
+  const style = document.createElement("style");
+  style.id = "card-deal-fonts";
+  style.textContent =
+    "@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap'); .rh-host-grotesk { font-family: 'Host Grotesk', sans-serif; }";
+  document.head.appendChild(style);
+}
+
+const sans = {
+  className: "rh-host-grotesk",
+  style: { fontFamily: "'Host Grotesk', sans-serif" },
+};
+
+/** A gentle entrance: rises and fades in, a beat after `delay` seconds. */
+function Rise({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={className}
+      style={{
+        animation: `rh-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`,
+      }}
+    >
+      <style>{`@keyframes rh-rise { from { opacity: 0; transform: translateY(28px); } } @media (prefers-reduced-motion: reduce) { @keyframes rh-rise { from { opacity: 0; } } }`}</style>
+      {children}
+    </div>
+  );
+}
+
+const ITEMS = [
   {
-    title: "Full Stack Web Developer",
-    icon: "https://cdn3d.iconscout.com/3d/premium/thumb/web-developer-5019746-4183733.png"
+    title: "Full Stack Developer",
+    line: "MERN stack, Pair Programming, modern websites.",
   },
   {
     title: "React.js Developer",
-    icon: "https://cdn3d.iconscout.com/3d/free/thumb/react-5645899-4695757.png"
-  }
+    line: "Component-driven interfaces with clean state.",
+  },
+  {
+    title: "Backend Developer",
+    line: "Express.js APIs built for speed and scale.",
+  },
+  {
+    title: "Web Developer",
+    line: "Design Systems, Code Reviews, user-friendly experiences.",
+  },
 ];
 
-const About = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
-  });
-
-  return (
-    <section id="about" className="py-16 sm:py-20 bg-[#0a0a0a] min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight">
-            Overview.
-          </h2>
-          <p className="text-gray-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed px-2">
-            I'm a skilled Full Stack Web Developer with a strong foundation in HTML, CSS and JavaScript, Mern Stack, 
-            responsive, modern, and performance-focused websites
-            and specialized expertise in frameworks like React and Express.js. With a passion 
-            for solving complex problems, I deliver efficient, scalable, and user-friendly solutions 
-            tailored to your needs.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-5xl mx-auto">
-          {roles.map((role, index) => (
-            <motion.div
-              key={role.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-              className="group perspective"
-            >
-              <div className="relative bg-[#151030] rounded-[24px] sm:rounded-[30px] p-6 sm:p-8 min-h-[280px] sm:min-h-[320px] flex flex-col items-center justify-center
-                transition-all duration-500 hover:scale-105
-                before:absolute before:inset-0 before:rounded-[24px] sm:before:rounded-[30px] before:bg-[#1a1744]
-                before:transition-opacity before:duration-500 before:opacity-0 group-hover:before:opacity-100
-                border border-[#2a2666] group-hover:border-[#4a3f9f]"
-              >
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-24 h-24 sm:w-32 sm:h-32 mb-6 sm:mb-8 transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-2">
-                    <img 
-                      src={role.icon} 
-                      alt={role.title}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-center">{role.title}</h3>
-                </div>
-
-                <div className="absolute inset-0 rounded-[24px] sm:rounded-[30px] opacity-0 group-hover:opacity-100
-                  bg-gradient-to-b from-transparent via-[#2a1f6f]/20 to-[#2a1f6f]/40
-                  transition-opacity duration-500"
-                />
-
-                <div className="absolute -inset-0.5 rounded-[24px] sm:rounded-[30px] bg-gradient-to-r from-[#4a3f9f] to-[#2a1f6f]
-                  opacity-0 group-hover:opacity-30 transition-opacity duration-500 -z-10"
-                />
-              </div>
-            </motion.div>
-          ))}
-        </div>
+const CARDS: DealCard[] = ITEMS.map((c) => ({
+  label: `${c.title}: ${c.line}`,
+  content: (
+    // The card is the container and the padding sits inside, so cqw measures the whole card.
+    // Coloured through the --deal-* variables, so the copy filled with the light gets white type on purple.
+    <div className="h-full w-full bg-[var(--deal-bg,#fff)] text-[var(--deal-ink,#0a0a0b)] [container-type:size]">
+      <div className="flex h-full flex-col justify-between p-[6cqw]">
+        <span className="text-[8cqw] leading-none font-medium tracking-[-0.03em]">
+          {c.title}
+        </span>
+        <span className="max-w-[62%] text-[3.8cqw] leading-[1.3] text-[var(--deal-mute,#0a0a0b)]">
+          {c.line}
+        </span>
       </div>
-    </section>
+    </div>
+  ),
+}));
+
+const About = () => {
+  return (
+    <div id="about" className={sans.className} style={sans.style}>
+      <CardDeal
+        cards={CARDS}
+        tint={settings.tint}
+        tintInk={settings.tintInk}
+        curl={settings.curl}
+      >
+        {/* A night band: a purple bloom rises from below as the cards land, and the foot fades to the page. */}
+        <div className="absolute inset-0 bg-[#0a0a0a]" />
+        <div
+          className="absolute inset-x-[-20%] bottom-0 h-[110svh]"
+          style={{
+            opacity: "calc(0.08 + var(--form) * 0.92)",
+            translate: "0 calc((1 - var(--form)) * 18svh)",
+          }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(55% 62% at 50% 100%, #ede9fe 0%, #c4b5fd 16%, #8b5cf6 32%, #7c3aed 46%, #5b21b6 64%, #3b0764 82%, transparent 96%)",
+            }}
+          />
+        </div>
+        <div
+          className="absolute inset-x-0 bottom-0 h-[24svh]"
+          style={{
+            opacity: "clamp(0, (var(--form) - 0.6) * 2.5, 1)",
+            background:
+              "linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.1) 25%, rgba(10,10,10,0.4) 55%, rgba(10,10,10,0.85) 82%, #0a0a0a 100%)",
+          }}
+        />
+        {/* Shared app dot grid above the bloom and fade, below the cards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 app-dots"
+        />
+        {/* The hero line: rises in on load, then lifts, blurs and fades as the first card starts to come up. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[6svh] text-center">
+          <Rise>
+            <div
+              className="mx-auto max-w-2xl will-change-[transform,opacity,filter]"
+              style={{
+                opacity: "clamp(0, 1 - (var(--p) - 0.01) * 11, 1)",
+                translate: "0 calc(clamp(0, var(--p) - 0.01, 0.1) * -60svh)",
+                filter: "blur(calc(clamp(0, var(--p) - 0.01, 0.1) * 60px))",
+              }}
+            >
+              <h1 className="text-[10px]  font-light uppercase tracking-[0.20em] mb-2 text-purple-300 sm:text-lg">
+                INTRODUCTION
+              </h1>
+              <h1 className="text-[22px]  font-extrabold uppercase tracking-[0.20em] text-purple-300 sm:text-6xl">
+                {ABOUT_LABEL}
+              </h1>
+              <p className="mt-3 text-balance text-[clamp(1rem,2vw,1.375rem)] font-medium leading-relaxed tracking-[-0.01em] text-white/85">
+                {ABOUT_TEXT}
+              </p>
+            </div>
+          </Rise>
+        </div>
+      </CardDeal>
+      {/* <section className="flex min-h-[40svh] items-center justify-center px-5 text-center"> */}
+      {/* <p className="text-[clamp(2rem,4vw,2.75rem)] leading-[1.09] font-medium tracking-[-0.025em] text-white">
+          All Dealt. <span className="text-white/55">Point at the Grid.</span>
+        </p> */}
+      {/* </section> */}
+    </div>
   );
 };
 

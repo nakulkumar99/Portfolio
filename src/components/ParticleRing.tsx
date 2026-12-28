@@ -31,7 +31,6 @@ const ParticleRing = () => {
           position: [10, -7.5, -5],
           fov: 60,
         }}
-        className="bg-[#0a0a0a]"
       >
         <OrbitControls 
           maxDistance={20} 
