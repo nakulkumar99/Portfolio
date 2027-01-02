@@ -34,7 +34,9 @@ A personal portfolio showcasing 3D elements, smooth animations, and a responsive
 - Added **Typed.js** for animated typing effects  
 - Fully responsive and optimized for desktop & mobile  
 
-🔗 **Live Demo:** [https://nakulkumarportfolio.netlify.app/](https://nakulkumarportfolio.netlify.app/)  
+🔗 **Live Demo NEW :** [https://nakulkumarportfolio.netlify.app/](https://nakulportfolioapp.netlify.app/)  
+🔗 **Live Demo OLD :** [https://nakulkumarportfolio.netlify.app/](https://nakulkumarportfolio.netlify.app/)  
+
 
 ---
 
